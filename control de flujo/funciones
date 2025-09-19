@@ -1,0 +1,25 @@
+''
+#uso de la palabra reservada
+def mi_funcion():
+    #instrucciones
+    return True
+#uso
+#llamamos a la funcion entregandole datos en los argumentos 
+#print(mi_funcion())
+
+import random
+#funcion aleatoria 
+#def mi_aleatorio():
+    #print(mi_aleatorio())
+#def mi_aleatorio():  
+
+#funciones conparametros opcinales 
+def otra_funcion(a=True):
+    return print("por defecto sera True","actualmente es",a)
+# llamo a la funcion 
+otra_funcion(False)
+
+    
+    
+
+
