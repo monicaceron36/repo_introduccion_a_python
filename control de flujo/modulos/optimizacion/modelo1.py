@@ -1,26 +1,34 @@
 from pulp import *
-modelo=LpProblem("ejemplo_inicial",LpMinimize)
+def  optimizar (costo1, costo2):
 
-x1=LpVariable("porcentj de pollo",0)
+    modelo=LpProblem("ejemplo_inicial",LpMinimize)
 
-x2=LpVariable("porcentj de carne",0)
+    x1=LpVariable("porcentj de pollo",0)
 
-modelo+=0.013*x1 + 0.008*x2 #funcion objetivo
-modelo+=x1+x2==100 
-modelo += 0.100 * x1 + 0.200 * x2 >= 8.0, "ProteinRequirement"
-modelo += 0.080 * x1 + 0.100 * x2 >= 6.0, "FatRequirement"
-modelo += 0.001 * x1 + 0.005 * x2 <= 2.0, "FibreRequirement"
-modelo += 0.002 * x1 + 0.005 * x2 <= 0.4, "SaltRequirement"
+    x2=LpVariable("porcentj de carne",0)
 
-modelo.solve() #instruccion para resolver el modelo 
-#print(modelo)
+    modelo+=costo1*x1 + costo2*x2 #funcion objetivo
+    modelo+=x1+x2==100 
+    modelo += 0.100 * x1 + 0.200 * x2 >= 8.0, "ProteinRequirement"
+    modelo += 0.080 * x1 + 0.100 * x2 >= 6.0, "FatRequirement"
+    modelo += 0.001 * x1 + 0.005 * x2 <= 2.0, "FibreRequirement"
+    modelo += 0.002 * x1 + 0.005 * x2 <= 0.4, "SaltRequirement"
+
+    modelo.solve() #instruccion para resolver el modelo 
+    #print(modelo)
+
+
+
+    return LpStatus[modelo.status], value(modelo.objective)
+
+
 
 
             
 
 
 
-print(modelo)
+
 
 
 
