@@ -1,5 +1,5 @@
 from pulp import *
-def  optimizar (costo1, costo2):
+def  optimizar (costo1,costo2):
 
     modelo=LpProblem("ejemplo_inicial",LpMinimize)
 
@@ -20,6 +20,10 @@ def  optimizar (costo1, costo2):
 
 
     return LpStatus[modelo.status], value(modelo.objective)
+
+estado, valor=optimizar(0.01,1.2)
+print(estado,valor)
+
 
 
 
