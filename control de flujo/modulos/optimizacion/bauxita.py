@@ -1,4 +1,4 @@
-from flask import Flask, Response
+from flask import Flask,request, render_template
 
 import pulp
 app = Flask(__name__)
@@ -114,4 +114,9 @@ def bauxita():
 
     salida_flask = salida_costo + plantas_abiertas + salida_flujo_bauxita + salida_flujo_alumina
 
-    return Response(salida_flask, mimetype='text/plain')
+    #return Response(salida_flask, mimetype='text/plain')
+
+    return render_template("bauxita.html",plantas_abiertas=plantas_abiertas,costo_total_minimo=costo_total_minimo) # para mostrar en la pagina web al usuario 
+
+if __name__=="__main__": 
+    app.run(debug=True, use_reloader=True)

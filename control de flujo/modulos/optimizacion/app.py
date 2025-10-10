@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, request, render_template
 from pulp import *
 app = Flask(__name__)
 
@@ -20,5 +20,13 @@ def hello_world():
     modelo.solve() #Instrucción para resolver el modelo
     #print(modelo)
 
+    resultado=value(modelo.objective)
 
-    return f"el resultado de la función objetivo es: {value(modelo.objective)}, el valor de X1 es: {x1.varValue}, el valor de X2 es:{x2.varValue}"
+
+    #return f"el resultado de la función objetivo es: {value(modelo.objective)}, el valor de X1 es: {x1.varValue}, el valor de X2 es:{x2.varValue}"
+    return render_template("mezcla.html", x1=x1,x2=x2,resultado=resultado) # para mostrar en la pagina web al usuario 
+
+if __name__=="__main__": 
+    app.run(debug=True, use_reloader=True)
+
+
